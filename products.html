@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - SuperMart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#F97316',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-gray-800 bg-light antialiased">
+
+    <!-- Navbar (Simplified for subpage) -->
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-primary to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        S</div>
+                    <span class="font-bold text-2xl text-dark tracking-tight">Super<span
+                            class="text-primary">Mart</span></span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary transition font-medium">Home</a>
+                    <a href="products.html" class="text-primary font-bold border-b-2 border-primary">Shop</a>
+                    <a href="about.html" class="text-gray-600 hover:text-primary transition font-medium">About Us</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary transition font-medium">Contact</a>
+                </div>
+                <!-- Mobile toggle -->
+                <div class="md:hidden flex items-center">
+                    <button class="mobile-menu-button focus:outline-none">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden mobile-menu md:hidden bg-white border-t p-4 space-y-3 shadow-lg">
+            <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Home</a>
+            <a href="products.html" class="block px-4 py-2 text-primary bg-green-50 rounded-lg font-semibold">Shop</a>
+            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">About Us</a>
+            <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Contact</a>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">All Products</h1>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <span class="text-gray-500 text-sm hidden sm:block">Showing all 12 results</span>
+                    <select
+                        class="border-gray-300 rounded-lg text-sm focus:ring-primary focus:border-primary p-2 border">
+                        <option>Default Sorting</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-1/4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 sticky top-24">
+                        <h3 class="font-bold text-lg mb-4">Categories</h3>
+                        <ul class="space-y-3">
+                            <li>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" checked
+                                        class="rounded text-primary focus:ring-primary w-4 h-4 border-gray-300">
+                                    <span class="text-gray-600 group-hover:text-primary transition">All
+                                        Categories</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox"
+                                        class="rounded text-primary focus:ring-primary w-4 h-4 border-gray-300">
+                                    <span class="text-gray-600 group-hover:text-primary transition">Vegetables</span>
+                                    <span
+                                        class="ml-auto text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">4</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox"
+                                        class="rounded text-primary focus:ring-primary w-4 h-4 border-gray-300">
+                                    <span class="text-gray-600 group-hover:text-primary transition">Fruits</span>
+                                    <span
+                                        class="ml-auto text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">8</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox"
+                                        class="rounded text-primary focus:ring-primary w-4 h-4 border-gray-300">
+                                    <span class="text-gray-600 group-hover:text-primary transition">Dairy & Eggs</span>
+                                    <span
+                                        class="ml-auto text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">3</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox"
+                                        class="rounded text-primary focus:ring-primary w-4 h-4 border-gray-300">
+                                    <span class="text-gray-600 group-hover:text-primary transition">Beverages</span>
+                                    <span
+                                        class="ml-auto text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">5</span>
+                                </label>
+                            </li>
+                        </ul>
+
+                        <div class="mt-8">
+                            <h3 class="font-bold text-lg mb-4">Price Range</h3>
+                            <input type="range"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                            <div class="flex justify-between text-sm text-gray-500 mt-2">
+                                <span>$0</span>
+                                <span>$100</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="lg:w-3/4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Product Item Template -->
+                        <!-- Since we don't have a backend, I'll copy paste some items for demo -->
+
+                        <!-- Item 1 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image:
+                                    Carrot</div>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span
+                                    class="text-xs text-gray-500 font-medium uppercase tracking-wider">Vegetables</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">
+                                    Fresh Carrots</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$1.20/kg</span>
+                                    <div class="text-yellow-400 text-sm">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image:
+                                    Banana</div>
+                                <span
+                                    class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded">HOT</span>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-xs text-gray-500 font-medium uppercase tracking-wider">Fruits</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">
+                                    Yellow Bananas</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$0.80/kg</span>
+                                    <div class="text-yellow-400 text-sm">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image: Milk
+                                </div>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-xs text-gray-500 font-medium uppercase tracking-wider">Dairy</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">
+                                    Fresh Milk 1L</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$1.50</span>
+                                    <div class="text-yellow-400 text-sm">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image:
+                                    Tomato</div>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span
+                                    class="text-xs text-gray-500 font-medium uppercase tracking-wider">Vegetables</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">Red
+                                    Tomatoes</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$1.80/kg</span>
+                                    <div class="text-yellow-400 text-sm">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image:
+                                    Orange Juice</div>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span
+                                    class="text-xs text-gray-500 font-medium uppercase tracking-wider">Beverages</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">
+                                    Orange Juice 1L</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$4.50</span>
+                                    <div class="text-yellow-400 text-sm">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 6 -->
+                        <div
+                            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition group overflow-hidden">
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center justify-center text-gray-400">Image: Eggs
+                                </div>
+                                <button
+                                    class="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow hover:bg-primary hover:text-white transition transform translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-xs text-gray-500 font-medium uppercase tracking-wider">Dairy &
+                                    Eggs</span>
+                                <h3 class="font-bold text-gray-900 text-lg mt-1 group-hover:text-primary transition">
+                                    Farm Eggs (12pk)</h3>
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-lg font-bold text-primary">$3.50</span>
+                                    <div class="text-yellow-400 text-sm">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-12 flex justify-center gap-2">
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border hover:bg-gray-50 flex items-center justify-center text-gray-600">«</button>
+                        <button
+                            class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center font-bold shadow-md">1</button>
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border hover:bg-gray-50 flex items-center justify-center text-gray-600">2</button>
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border hover:bg-gray-50 flex items-center justify-center text-gray-600">3</button>
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white border hover:bg-gray-50 flex items-center justify-center text-gray-600">»</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                &copy; 2026 SuperMart. All rights reserved. Designed with ❤️ in Sri Lanka.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
